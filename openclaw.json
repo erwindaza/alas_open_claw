@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "workspace": "./openclaw_workspace",
+  "sessions": {
+    "default_model": "gpt-4o",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "system_prompt_includes": [
+      "SOUL.md",
+      "AGENTS.md",
+      "IDENTITY.md",
+      "USER.md",
+      "TOOLS.md"
+    ]
+  },
+  "heartbeat": {
+    "enabled": true,
+    "interval_minutes": 30,
+    "config_file": "HEARTBEAT.md",
+    "active_hours": {
+      "start": "07:00",
+      "end": "22:00",
+      "timezone": "America/Santiago"
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "enabled": true,
+      "provider": "whatsapp_business_api",
+      "webhook_path": "/api/v1/contact/webhook",
+      "operating_hours": {
+        "start": "07:00",
+        "end": "21:00",
+        "timezone": "America/Santiago"
+      }
+    },
+    "email": {
+      "enabled": true,
+      "address": "ddaza@alasxpress.com",
+      "use_for": ["reports", "critical_alerts"]
+    }
+  },
+  "memory": {
+    "enabled": true,
+    "auto_save": true,
+    "categories": [
+      "delivery_interactions",
+      "comuna_patterns",
+      "daily_operations"
+    ]
+  },
+  "tools": {
+    "api_base_url": "http://localhost:8000/api/v1",
+    "timeout_seconds": 30,
+    "retry_attempts": 3
+  },
+  "skills": {
+    "directory": "skills",
+    "auto_load": true
+  },
+  "logging": {
+    "level": "info",
+    "file": "logiclaw.log"
+  }
+}

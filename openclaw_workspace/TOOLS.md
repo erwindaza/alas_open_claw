@@ -43,3 +43,16 @@ El backend corre en el mismo servidor GCP. Base URL: `http://localhost:8000/api/
 
 - PostgreSQL en localhost:5432, base: agente_logistico.
 - No hacer consultas directas a la DB; usar siempre la API.
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas herramientas o endpoints -->
+<!-- Ejemplos:
+- Integración con Google Maps API para distancias
+- Integración con sistema de pagos
+- Endpoint de tracking GPS
+- Webhook de notificaciones push
+- API de clima para ajustar capacidad
+-->

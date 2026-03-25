@@ -99,3 +99,16 @@ Contactados: {n}
 ⏳ Sin respuesta: {s}
 Falta cubrir: {pendiente} paquetes
 ```
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas funcionalidades para esta skill -->
+<!-- Ejemplos de extensiones posibles:
+- Templates de mensaje personalizados por comuna
+- Mensaje de seguimiento automático post-turno
+- Encuesta de satisfacción al repartidor
+- Soporte multi-idioma (español/haitiano)
+- Integración con WhatsApp Flows para UX interactiva
+-->

@@ -89,3 +89,16 @@ Usa estos templates para contactar repartidores:
 
 **Si rechaza:**
 > Entendido {nombre}, gracias por responder. Quedas considerado para futuras oportunidades.
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí personalizaciones adicionales del agente -->
+<!-- Ejemplos:
+- Templates de mensaje para nuevos escenarios
+- Reglas de tono para diferentes canales
+- Vocabulario técnico adicional
+- Reglas para manejo de reclamos
+- Personalidad adaptativa según hora del día
+-->

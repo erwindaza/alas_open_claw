@@ -55,3 +55,16 @@ Si `necesidad_apoyo > 50` paquetes, activar proceso de contacto inmediatamente s
 🎯 Prioridad: {prioridad}
 👥 Repartidores necesarios: {ceil(necesidad/30)}
 ```
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas funcionalidades para esta skill -->
+<!-- Ejemplos de extensiones posibles:
+- Predicción de sobrecarga con datos históricos (ML)
+- Integración con clima para ajustar capacidad
+- Alertas por Slack/Telegram además de WhatsApp
+- Heatmap visual de comunas
+- Umbrales dinámicos por comuna basados en historial
+-->

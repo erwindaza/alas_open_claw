@@ -87,3 +87,16 @@ Total asignadas: {n}
 Comunas cubiertas: {comunas}
 Paquetes asignados: {total_paq}
 ```
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas funcionalidades para esta skill -->
+<!-- Ejemplos de extensiones posibles:
+- Tracking GPS en tiempo real del repartidor
+- Cálculo de pago/compensación por asignación
+- Evaluación post-turno automática
+- Reasignación inteligente si hay cancelación
+- Integración con sistema de despacho principal
+-->

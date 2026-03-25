@@ -54,3 +54,16 @@ Total filas: {total}
 - Comunas se normalizan (sin acentos, capitalización estándar)
 - Se deduplican por delivery_id y teléfono
 - Campos booleanos aceptan: si/sí/true/1/yes/verdadero
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas funcionalidades para esta skill -->
+<!-- Ejemplos de extensiones posibles:
+- Soporte para Google Sheets como fuente de datos
+- Validación cruzada contra base de datos externa
+- Ingesta automática por horario (cron)
+- Soporte para archivos compartidos por WhatsApp
+- Mapeo dinámico de columnas con IA
+-->

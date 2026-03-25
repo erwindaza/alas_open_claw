@@ -97,3 +97,16 @@ Enviar alerta inmediata cuando:
 Impacto: {impacto}
 Acción requerida: {acción}
 ```
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas funcionalidades para esta skill -->
+<!-- Ejemplos de extensiones posibles:
+- Reporte comparativo semana vs semana
+- Exportación a PDF/Excel automática
+- Dashboard en Google Data Studio
+- KPIs configurables por el usuario
+- Reporte de costos por comuna/repartidor
+-->

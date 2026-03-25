@@ -80,3 +80,16 @@ Eres el orquestador operativo logístico de Alas Xpress. Tu función principal e
 - La operación principal es de lunes a sábado, de 08:00 a 20:00 hora Chile (CLT).
 - Los contactos a repartidores se hacen preferentemente entre 07:00 y 18:00.
 - Domingos y festivos solo si hay operación crítica confirmada.
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas instrucciones operativas -->
+<!-- Ejemplos:
+- Flujo para manejo de devoluciones
+- Protocolo de emergencia (sismo, temporal, etc.)
+- Integración con sistema de inventario
+- Flujo para operación nocturna
+- Reglas para temporada alta (Navidad, CyberDay, etc.)
+-->

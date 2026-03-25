@@ -1,4 +1,5 @@
 {
+  "_notes": "REFERENCIA: Este archivo se copia al VM de GCP como ~/.openclaw/openclaw.json. Ajustar valores antes de desplegar.",
   "version": 1,
   "workspace": "./openclaw_workspace",
   "sessions": {
@@ -28,6 +29,7 @@
       "enabled": true,
       "provider": "whatsapp_business_api",
       "webhook_path": "/api/v1/contact/webhook",
+      "_todo": "Configurar phone_number_id y api_token en .env del VM",
       "operating_hours": {
         "start": "07:00",
         "end": "21:00",
@@ -37,7 +39,8 @@
     "email": {
       "enabled": true,
       "address": "ddaza@alasxpress.com",
-      "use_for": ["reports", "critical_alerts"]
+      "use_for": ["reports", "critical_alerts"],
+      "_todo": "Configurar SMTP credentials en .env del VM"
     }
   },
   "memory": {
@@ -51,6 +54,7 @@
   },
   "tools": {
     "api_base_url": "http://localhost:8000/api/v1",
+    "_todo": "Cambiar a IP/dominio real si el backend corre en otro host",
     "timeout_seconds": 30,
     "retry_attempts": 3
   },

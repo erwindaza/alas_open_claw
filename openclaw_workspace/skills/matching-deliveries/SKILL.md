@@ -71,3 +71,16 @@ Top candidatos:
 #2 {nombre} — Score: {score} | Comuna: {comuna} | Disp: ✅
 #3 {nombre} — Score: {score} | Comuna: {comuna} | Disp: ⚠️
 ```
+
+---
+
+## Extensiones Pendientes
+
+<!-- TODO: Agregar aquí nuevas funcionalidades para esta skill -->
+<!-- Ejemplos de extensiones posibles:
+- Pesos de scoring configurables dinámicamente
+- Factor de distancia real (Google Maps API)
+- Score de confiabilidad basado en últimas 10 asignaciones
+- Matching por franja horaria (AM/PM/noche)
+- Modelo ML para predecir probabilidad de aceptación
+-->

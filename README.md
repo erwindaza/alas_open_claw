@@ -2,92 +2,119 @@
 
 Sistema de despacho logístico inteligente que utiliza un agente AI (OpenClaw) para detectar comunas sobrecargadas, encontrar repartidores third-party disponibles, contactarlos por WhatsApp y gestionar asignaciones.
 
+> **Nota:** OpenClaw corre en una VM de GCP. Este repositorio es el **código fuente de desarrollo**. Los archivos en `openclaw_workspace/` son plantillas que se despliegan al VM vía SSH.
+
 ## Arquitectura
 
 ```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│   OpenClaw   │────▶│  FastAPI API  │────▶│  PostgreSQL  │
-│   (GCP VM)   │     │   Backend    │     │   Database   │
-└──────┬───────┘     └──────────────┘     └──────────────┘
-       │
-       ├── WhatsApp Business API (contacto con deliveries)
-       ├── Email (reportes a ddaza@alasxpress.com)
-       └── Streamlit Dashboard (visualización)
+┌─────────────────────────────────────────────────────┐
+│                   GCP VM (producción)               │
+│  ┌──────────┐  ┌───────────┐  ┌──────────────────┐ │
+│  │ OpenClaw │─▶│ FastAPI   │─▶│ PostgreSQL       │ │
+│  │ (agente) │  │ Backend   │  │ agente_logistico │ │
+│  └────┬─────┘  └───────────┘  └──────────────────┘ │
+│       │                                             │
+│       ├── WhatsApp Business API                     │
+│       ├── Email (ddaza@alasxpress.com)              │
+│       └── Streamlit Dashboard (:8501)               │
+└─────────────────────────────────────────────────────┘
+        ▲
+        │ SSH
+        │
+┌───────┴─────────────────────────────────────────────┐
+│              Este repo (desarrollo local)           │
+│  openclaw_workspace/  ← plantillas del agente       │
+│  app/                 ← backend FastAPI             │
+│  dashboard/           ← Streamlit                   │
+│  openclaw.json        ← config de referencia        │
+└─────────────────────────────────────────────────────┘
 ```
 
-## Componentes
+## Estructura del Proyecto
 
-### 1. Backend FastAPI (`app/`)
-- **Ingesta**: Carga de deliveries desde Excel/CSV
-- **Demanda**: Detección de comunas sobrecargadas
-- **Matching**: Motor de scoring híbrido para priorizar repartidores
-- **Contacto**: Envío de ofertas vía WhatsApp y clasificación de respuestas
-- **Dashboard**: API de métricas operativas
+```
+alas_open_claw/
+├── app/                          # Backend FastAPI
+│   ├── config.py                 # Settings con pydantic-settings
+│   ├── database.py               # SQLAlchemy + PostgreSQL
+│   ├── models.py                 # 10 tablas, enums, relaciones
+│   ├── schemas.py                # Pydantic v2 schemas
+│   ├── main.py                   # App FastAPI con lifespan
+│   ├── routers/                  # Endpoints API
+│   │   ├── deliveries.py
+│   │   ├── demand.py
+│   │   ├── operations.py
+│   │   └── dashboard_router.py
+│   └── services/                 # Lógica de negocio
+│       ├── ingesta.py            # Procesamiento Excel/CSV
+│       ├── demanda.py            # Detección de sobrecarga
+│       ├── matching.py           # Motor de scoring
+│       ├── contacto.py           # WhatsApp + clasificación
+│       └── dashboard.py          # Métricas operativas
+├── dashboard/
+│   └── app.py                    # Streamlit dashboard
+├── openclaw_workspace/           # ⚠️ PLANTILLAS para el VM
+│   ├── SOUL.md                   # Personalidad del agente
+│   ├── AGENTS.md                 # Instrucciones operativas
+│   ├── IDENTITY.md               # Identidad (LogiClaw)
+│   ├── USER.md                   # Perfil del coordinador
+│   ├── TOOLS.md                  # Referencia de herramientas
+│   ├── HEARTBEAT.md              # Chequeos periódicos
+│   └── skills/                   # Habilidades del agente
+│       ├── ingesta-excel/
+│       ├── deteccion-sobrecarga/
+│       ├── matching-deliveries/
+│       ├── contacto-whatsapp/
+│       ├── gestion-asignaciones/
+│       └── reporte-operativo/
+├── openclaw.json                 # Config de referencia
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+├── pyproject.toml
+└── PROJECT_STATUS.md             # Estado actual del proyecto
+```
 
-### 2. OpenClaw Workspace (`openclaw_workspace/`)
-Configuración del agente AI:
-- `SOUL.md` — Personalidad y reglas del agente (LogiClaw)
-- `AGENTS.md` — Flujo operativo de 8 pasos
-- `IDENTITY.md` — Identidad del agente
-- `USER.md` — Perfil del coordinador
-- `TOOLS.md` — Referencia de herramientas/API
-- `HEARTBEAT.md` — Chequeos periódicos
-- `skills/` — Habilidades específicas del agente
+## Flujo de Trabajo
 
-### 3. Dashboard Streamlit (`dashboard/`)
-Panel de control con vistas operativas, performance y gestión.
+### Desarrollo (este PC)
+1. Editar código en `app/`, `dashboard/`, `openclaw_workspace/`
+2. Commit y push a GitHub
+3. Conectar al VM por SSH (rama con config SSH próximamente)
 
-## Instalación
-
-### Requisitos
-- Python 3.12+
-- PostgreSQL 16+
-- Docker & Docker Compose (opcional)
-
-### Con Docker (recomendado)
-
+### Despliegue (VM GCP vía SSH)
 ```bash
-cp .env.example .env
-# Editar .env con tus credenciales
+# Conectar al VM
+ssh usuario@IP_DEL_VM
+
+# Clonar o pull del repo
+cd ~/alas_open_claw && git pull
+
+# Desplegar workspace de OpenClaw
+cp -r openclaw_workspace/* ~/.openclaw/workspace/
+cp openclaw.json ~/.openclaw/openclaw.json
+
+# Levantar backend
 docker compose up -d
 ```
 
-- API: http://localhost:8000
-- Dashboard: http://localhost:8501
-- Docs API: http://localhost:8000/docs
+## Cómo Agregar Skills
 
-### Sin Docker
+Crear directorio en `openclaw_workspace/skills/nombre-skill/` con un `SKILL.md`:
 
-```bash
-# Crear entorno virtual
-python -m venv .venv
-source .venv/bin/activate
+```markdown
+---
+name: nombre_skill
+description: Qué hace esta skill
+user-invocable: true
+---
 
-# Instalar dependencias
-pip install -e .
+# Nombre de la Skill
 
-# Configurar variables
-cp .env.example .env
-
-# Crear base de datos
-createdb agente_logistico
-
-# Ejecutar API
-uvicorn app.main:app --reload
-
-# Ejecutar dashboard (en otro terminal)
-streamlit run dashboard/app.py
+Instrucciones para el agente...
 ```
 
-## Configuración OpenClaw
-
-Copiar el workspace al directorio de OpenClaw en el GCP VM:
-
-```bash
-# En la VM de GCP
-cp -r openclaw_workspace/ ~/.openclaw/workspace/
-cp openclaw.json ~/.openclaw/openclaw.json
-```
+Cada skill tiene una sección `## Extensiones Pendientes` con TODOs para guiar al desarrollador.
 
 ## API Endpoints
 
